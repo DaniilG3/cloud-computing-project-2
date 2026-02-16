@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><title>Sign Up</title></head>
+<body>
+  <h2>Create Account</h2>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <p style="color:red;">{{ messages[0] }}</p>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="/signup/create">
+    <label>Username:</label><br>
+    <input type="text" name="username" required><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" name="password" required><br><br>
+
+    <button type="submit">Continue</button>
+  </form>
+
+  <p>Already registered? <a href="/signin">Re-login</a></p>
+</body>
+</html>

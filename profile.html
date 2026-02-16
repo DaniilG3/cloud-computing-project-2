@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head><title>Profile Card</title></head>
+<body>
+  <h2>Your Profile</h2>
+
+  <p><b>Username:</b> {{ user[0] }}</p>
+  <p><b>First name:</b> {{ user[1] }}</p>
+  <p><b>Last name:</b> {{ user[2] }}</p>
+  <p><b>Email:</b> {{ user[3] }}</p>
+  <p><b>Address:</b> {{ user[4] }}</p>
+
+  <hr>
+
+  <h3>Upload Limerick.txt</h3>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <p style="color:red;">{{ messages[0] }}</p>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">Upload</button>
+  </form>
+
+  <p><b>Word count:</b>
+    {% if word_count is not none %}
+      {{ word_count }}
+    {% else %}
+      No file uploaded yet
+    {% endif %}
+  </p>
+
+  <a href="/download/{{ user[0] }}">
+    <button type="button">Download Limerick.txt</button>
+  </a>
+
+  <p><a href="/signin">Re-login page</a></p>
+</body>
+</html>
